@@ -21,7 +21,7 @@ Cada tester jugó con teclado y luego rellenó un formulario. Mientras tanto, el
 - **Hasta qué día llegaron:** de media, al día 4,78. Casi 1 de cada 3 llegó al día 7 o más.
 - **¿Entendiste qué hacer sin que nadie te lo explicara?** 7 de cada 10 nos dieron un 4 o un 5 sobre 5.
 
-> «Me ha hipnotizado el juego, no podía parar de jugar.»
+> "Me ha hipnotizado el juego, no podía parar de jugar."
 
 Por qué dejaron de jugar: 14 se quedaron sin tiempo, 8 se aburrieron, 5 se toparon con un bug y 2 se atascaron. Lo de los aburridos nos pica, y ahí hay tela que cortar.
 
@@ -29,9 +29,9 @@ Por qué dejaron de jugar: 14 se quedaron sin tiempo, 8 se aburrieron, 5 se topa
 
 Ganó por goleada el apartado visual: **arte y personajes** (25 menciones), seguido del **humor y la sal española** (17) y la **gestión y el reto** (11). A 14 de 15 les parece bueno Curro y los clientes se llevaron un 100 %.
 
-> «Definitivamente el juego más español que he visto.»
+> "Definitivamente el juego más español que he visto."
 
-> «Al tío Rogelio, menuda maravilla. ¡Tío Rogelio para presidente!»
+> "Al tío Rogelio, menuda maravilla. ¡Tío Rogelio para presidente!"
 
 Lo del presidente lo estudiaremos para las próximas elecciones. También hubo quien dijo que **el cooperativo es lo más divertido**, aunque a la vez es de lo que más se quejaron: la pantalla dividida no enfoca bien y los controles del segundo jugador van un poco rebeldes.
 
@@ -47,7 +47,7 @@ En el sonido, el doblaje de Rogelio tiene claro ganador: **9 prefieren el balbuc
 
 Y ahora, lo que más duele leer: **75 incidencias**. Dos críticas, 13 altas, 27 medias y 33 bajas, así que la mayoría son cositas que pulir.
 
-Las dos críticas frenaban la partida: el **mobiliario bugueado** que no dejaba empezar el día y la **silla fantasma**, que se duplicaba o aparecía sola en la terraza. Y una que se repitió un montón: en la tienda del móvil había objetos que se llamaban «fregona» sin serlo. Por suerte, a día de hoy ya está todo arreglado. Ahora os contamos cómo.
+Las dos críticas frenaban la partida: el **mobiliario bugueado** que no dejaba empezar el día y la **silla fantasma**, que se duplicaba o aparecía sola en la terraza. Y una que se repitió un montón: en la tienda del móvil había objetos que se llamaban "fregona" sin serlo. Por suerte, a día de hoy ya está todo arreglado. Ahora os contamos cómo.
 
 ## Noviembre: ¡cacería de bugs!
 
@@ -64,12 +64,12 @@ Primero, lo que rompe la partida. A día de hoy **todos los bugs críticos y los
 
 ### Rótulos para empezar, apretar y cerrar el día
 
-Os lo dijisteis: nadie se enteró de que el reloj había llegado a cero. Así que ahora el día tiene su propio rótulo al empezar, otro cuando queda poco para cerrar («¡Date prisa!») y otro al terminar.
+Nos lo dijisteis: nadie se enteró de que el reloj había llegado a cero. Así que ahora el día tiene su propio rótulo al empezar, otro cuando queda poco para cerrar ("¡Date prisa!") y otro al terminar.
 
 <div class="post-trio">
-<img src="/assets/blog/blog-1/rotulo-inicio.webp" alt="Rótulo «¡Comienza el día!» sobre la cocina" loading="lazy">
-<img src="/assets/blog/blog-1/rotulo-prisa.webp" alt="Rótulo «¡Date prisa!» cuando queda poco para cerrar" loading="lazy">
-<img src="/assets/blog/blog-1/rotulo-fin.webp" alt="Rótulo «¡Se acabó el día!» al cerrar el chiringuito" loading="lazy">
+<img src="/assets/blog/blog-1/rotulo-inicio.webp" alt='Rótulo "¡Comienza el día!" sobre la cocina' loading="lazy">
+<img src="/assets/blog/blog-1/rotulo-prisa.webp" alt='Rótulo "¡Date prisa!" cuando queda poco para cerrar' loading="lazy">
+<img src="/assets/blog/blog-1/rotulo-fin.webp" alt='Rótulo "¡Se acabó el día!" al cerrar el chiringuito' loading="lazy">
 </div>
 
 *Empieza el día, queda poco para cerrar y se acabó.*
@@ -78,11 +78,11 @@ Os lo dijisteis: nadie se enteró de que el reloj había llegado a cero. Así qu
 
 Los clientes comentan lo que les pasa: en la cola, esperando la comida, enfadados o contentos. Algunas frases:
 
-> «Mi barriga está haciendo flamenco... ¡Y va a pasar a Sevillana!»
+> "Mi barriga está haciendo flamenco... ¡Y va a pasar a Sevillana!"
 
-> «¡Cinco estrellas! ¡Vuelvo mañana!»
+> "¡Cinco estrellas! ¡Vuelvo mañana!"
 
-Y los guirincianos, que vienen con opiniones firmes sobre la paella: *«Esto no és paella… esto és arrós con coses, nunca será com la de mi mare.»*
+Y los guirincianos, que vienen con opiniones firmes sobre la paella: *"Esto no és paella… esto és arrós con coses, nunca será com la de mi mare."*
 
 ### Un cliente muy especial
 
