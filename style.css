@@ -131,6 +131,10 @@ main { max-width: 1400px; margin: 0 auto; }
 /* El altavoz del vídeo asoma por encima del título: más aire para que no pise los minijuegos */
 .minigames + .block-title { margin-top: 90px; }
 
+/* Vídeo del hito: grabado en 16:10 */
+.video-wide video { aspect-ratio: 16 / 10; }
+
+
 /* ---------- Equipo ---------- */
 /* 7 fichas: 3 arriba (4 columnas cada una) y 4 abajo (3 columnas cada una) */
 .team { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
@@ -183,7 +187,7 @@ main { max-width: 1400px; margin: 0 auto; }
 .sky-sun .sun, .nav-sky .sun { animation: sun-spin 40s linear infinite; }
 .sky-sun .moon, .nav-sky .moon { opacity: 0; transform: rotate(-120deg) scale(0.3); }
 .sky-sun:hover .sun { animation-duration: 6s; }
-.sky-cloud { position: absolute; z-index: 1; opacity: 0.95; pointer-events: none; }
+.sky-cloud { position: absolute; z-index: 1; height: auto; opacity: 0.95; pointer-events: none; }
 .cloud-1 { top: 16%; width: clamp(160px, 18vw, 340px); animation: cloud-drift 55s linear infinite; }
 .cloud-2 { bottom: 8%; width: clamp(130px, 14vw, 260px); animation: cloud-drift 75s linear infinite; animation-delay: -30s; }
 @keyframes cloud-drift { from { left: -30%; } to { left: 105%; } }
@@ -283,6 +287,9 @@ main + .tiles-band { margin-top: 80px; }
 body, .hero, .hero-sky, .awning, .feature, .feature-body, .menu, .team li, .footer, .btn, .badge, .sticker, .video, .gallery a, .tiles-band {
   transition: background-color 0.6s ease, color 0.6s ease, border-color 0.6s ease, box-shadow 0.6s ease;
 }
+/* La regla de arriba pisaba el movimiento rápido de botones y fichas: se lo devolvemos */
+.btn, .nav a.nav-cta { transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.6s ease, color 0.6s ease, border-color 0.6s ease; }
+.team li { transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.6s ease, color 0.6s ease, border-color 0.6s ease; }
 
 /* .page lleva el fondo para que cambie con la paleta */
 .page { background: var(--cream); color: var(--choco); min-height: 100vh; transition: background-color 0.6s ease, color 0.6s ease; }
@@ -371,10 +378,10 @@ body, .hero, .hero-sky, .awning, .feature, .feature-body, .menu, .team li, .foot
 /* Redes en el pie, abajo a la derecha: pegatinas crema con el icono en chocolate */
 .foot-end { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
 .foot-social { display: flex; gap: 12px; }
-.foot-social a { display: grid; place-items: center; width: 42px; height: 42px; background: var(--cream); color: var(--choco); box-shadow: 4px 4px 0 var(--peach); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.foot-social a { display: grid; place-items: center; width: 44px; height: 44px; background: var(--cream); color: var(--choco); box-shadow: 4px 4px 0 var(--peach); transition: transform 0.15s ease, box-shadow 0.15s ease; }
 .foot-social a:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--peach); }
 .foot-social svg { width: 22px; height: 22px; fill: currentColor; }
-@media (max-width: 600px) { .foot-end { width: 100%; justify-content: space-between; gap: 14px; } .foot-social { gap: 10px; } .foot-social a { width: 38px; height: 38px; } }
+@media (max-width: 600px) { .foot-end { width: 100%; justify-content: space-between; gap: 14px; } .foot-social { gap: 10px; } }
 
 @media (max-width: 1000px) {
   .teasers { grid-template-columns: 1fr; }
@@ -387,7 +394,7 @@ body, .hero, .hero-sky, .awning, .feature, .feature-body, .menu, .team li, .foot
   .nav { order: 3; width: 100%; margin: 0; justify-content: space-between; }
   .nav a { font-size: 15px; padding: 4px 4px; }
   .nav a.nav-cta { padding: 4px 8px; }
-  .nav-sky { margin-left: auto; width: 40px; height: 40px; }
+  .nav-sky { margin-left: auto; width: 44px; height: 44px; }
   .about { grid-template-columns: 1fr; }
   .team-umbrella { width: 64px; margin-bottom: -30px; }
   .foot-nav { flex-wrap: wrap; }
@@ -509,6 +516,11 @@ body, .hero, .hero-sky, .awning, .feature, .feature-body, .menu, .team li, .foot
 .post-body .post-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 36px 0 14px; }
 .post-body .post-pair img:first-child { transform: rotate(-2deg); }
 .post-body .post-pair img:last-child { transform: rotate(2deg); }
+/* Tres imágenes en fila (sin girar): <div class="post-trio"><img …><img …><img …></div> */
+.post-body .post-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 36px 0 14px; }
+.post-body .post-trio img { box-shadow: 5px 5px 0 var(--peach); }
+/* Una imagen o animación pequeña, centrada: <img class="img-media" …> */
+.post-body img.img-media { width: min(100%, 520px); margin: 36px auto 14px; }
 
 #night:checked ~ .page .post-body img, #night:checked ~ .page .post-cover, #night:checked ~ .page .post-card-img { filter: brightness(0.85); }
 
@@ -518,6 +530,7 @@ body, .hero, .hero-sky, .awning, .feature, .feature-body, .menu, .team li, .foot
   .post-card:first-child .post-card-img { width: 100%; min-height: 0; aspect-ratio: 16 / 9; border-right: none; border-bottom: 3px solid var(--choco); }
   .post-body { font-size: 17px; }
   .post-body .post-pair { grid-template-columns: 1fr; }
+  .post-body .post-trio { grid-template-columns: 1fr; }
   .post-nav { justify-content: center; }
 }
 
@@ -552,7 +565,8 @@ body, .hero, .hero-sky, .awning, .feature, .feature-body, .menu, .team li, .foot
 .video-deco { position: relative; }
 .video-speaker { position: absolute; right: 28px; bottom: calc(100% - 16px); width: clamp(100px, 9vw, 140px); transform: rotate(4deg); z-index: 2; pointer-events: none; }
 .contact-press .press-radio { top: auto; bottom: 16px; right: 12px; width: 150px; transform: rotate(6deg); opacity: 1; }
-@media (max-width: 1240px) { .chalkboard .chalk-gramophone { display: none; } }
+/* Por debajo de 1300px el gramófono se sale por la izquierda (a 1280 asomaba 9px fuera) */
+@media (max-width: 1300px) { .chalkboard .chalk-gramophone { display: none; } }
 @media (max-width: 800px) {
   .video-speaker { right: 10px; width: 76px; }
   .contact-press .press-radio { width: 110px; }
@@ -607,3 +621,39 @@ body, .hero, .hero-sky, .awning, .feature, .feature-body, .menu, .team li, .foot
 .p-404 .lost { max-width: 460px; }
 .p-404 .lost .lost-big { font-family: 'Lilita One', sans-serif; font-size: clamp(40px, 6vw, 72px); line-height: 1; color: var(--choco); margin: 0 0 14px; text-shadow: 4px 4px 0 var(--peach); }
 .p-404 .lost p { font-size: 20px; font-weight: 600; color: var(--brown); margin: 0 0 22px; }
+
+
+/* =====================================================================
+   Al pulsar: el elemento se hunde hacia su sombra dura (respuesta en 80 ms)
+   ===================================================================== */
+.btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--choco); transition-duration: 0.08s; }
+.nav a.nav-cta:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--choco); transition-duration: 0.08s; }
+.teaser:active, .post-card:active { transform: translate(4px, 4px); box-shadow: 4px 4px 0 var(--choco); transition-duration: 0.08s; }
+.team li:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--choco); transition-duration: 0.08s; }
+.lang-switch:active { transform: rotate(0deg) translate(2px, 2px); box-shadow: 1px 1px 0 var(--peach); transition-duration: 0.08s; }
+.foot-social a:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--peach); transition-duration: 0.08s; }
+
+/* Zona de toque de 44 px como mínimo sin cambiar el dibujo: una capa invisible que sobresale */
+.nav a, .lang-switch, .foot-nav a { position: relative; }
+.nav a::before, .lang-switch::before, .foot-nav a::before { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
+
+/* =====================================================================
+   Ajustes por ancho (prueba de 320 a 2560px)
+   ===================================================================== */
+/* Portada entre 1001 y 1200px: tres columnas quedaban estrechas y el chef tapaba «Conoce al equipo».
+   Tourist Trap arriba a todo el ancho y las otras dos debajo. */
+@media (min-width: 1001px) and (max-width: 1200px) {
+  .teasers { grid-template-columns: 1fr 1fr; }
+  .teaser-tt { grid-column: 1 / -1; }
+  .teaser-art { width: 180px; }
+  .teaser-team h2, .teaser-team p, .teaser-contact h2, .teaser-contact p { padding-right: 40%; }
+}
+/* Móviles estrechos: los dibujos de las tarjetas, más pequeños para no pisar el enlace */
+@media (max-width: 400px) {
+  .teaser-art { width: 86px; right: -10px; bottom: -12px; }
+  .teaser-go { font-size: 17px; }
+}
+/* Tourist Trap en móvil: el altavoz asoma junto al título del vídeo, que le deja hueco */
+@media (max-width: 800px) {
+  .block-title:has(+ .video-deco) { padding-right: 88px; }
+}

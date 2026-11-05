@@ -85,6 +85,8 @@ Si hace falta otra fuente, que sea de Google Fonts con licencia OFL, y hay que a
 | Galería | `5px 5px 0 var(--peach)` |
 
 - **Al pasar el ratón**, el elemento sube y la sombra crece en la misma medida: `translate(-2px, -2px)` con sombra `7px`, o en tarjetas `-3px` con sombra `11px`.
+- **Al pulsar** (`:active`), el elemento se hunde hacia su sombra: botón `translate(3px, 3px)` con sombra `2px`; tarjeta `4px` con sombra `4px`; en 80 ms (`transition-duration: 0.08s`). Todo lo que tenga sombra dura y se pueda pulsar lleva su `:active`.
+- **Zona de toque:** 44×44px como mínimo. Si el dibujo es más pequeño (enlaces del menú, botón de idioma, enlaces del pie), se agranda con un `::before` invisible centrado, sin cambiar cómo se ve.
 - **Pegatinas** (`.sticker`, `.badge`, `.wip`, `.feature-label`): fondo sólido, MAYÚSCULAS y **giradas entre −3° y 5°**.
 
 ---
@@ -98,6 +100,8 @@ Si hace falta otra fuente, que sea de Google Fonts con licencia OFL, y hay que a
   - `1000px`: las rejillas pasan a una columna.
   - `800px`: menú en dos filas y portada apilada.
   - `600px`: campos del formulario en una columna.
+  - Ajustes finos: `1001–1200px`, portada con Tourist Trap a todo el ancho y las otras dos tarjetas debajo; `≤1300px`, se oculta el gramófono de la pizarra; `≤400px`, dibujos de las tarjetas más pequeños.
+- **Prueba de anchos:** antes de subir un cambio de maquetación, comprueba de 320 a 2560px que nada se sale por los lados y que ningún dibujo tapa texto.
 
 **Esqueleto de cada página**, en este orden:
 1. `#night` (checkbox)
@@ -133,7 +137,11 @@ Si hace falta otra fuente, que sea de Google Fonts con licencia OFL, y hay que a
 | Cuerpo de post | `.post-body` | Ancho de 860px e Inter de 18px. Imágenes con sombra melocotón, `>` como tarjeta y `---` como línea de puntos |
 | Minijuegos animados | `.minigames` > `figure` | En tourist-trap.html: rejilla de 4 animaciones WebP (2 en ≤1000px) con su nombre en Lilita. Mismo marco que la galería. Las animaciones van en `assets/img/anim/` a 480 px |
 | Pareja de imágenes | `.post-pair` | Dos imágenes lado a lado, giradas −2° y 2°; en móvil, una debajo de otra |
+| Tres imágenes / imagen centrada | `.post-trio` · `img.img-media` | Tres en fila sin girar (una columna en móvil) o una sola a 520px como máximo. Para animaciones WebP pequeñas |
 | Vídeo vertical | `video.video-vertical` | Centrado y a 400px como máximo de ancho |
+| Vídeo del hito | `.video.video-wide` | Vídeo grabado en 16:10 (1280×800, ~37 MB): `.video-wide video` fuerza `aspect-ratio: 16 / 10`. Se comprime con ffmpeg para no pasar de 50 MB |
+
+**Un destino, un texto:** todo botón o enlace que lleva a la misma página dice lo mismo. A Tourist Trap, siempre «Ver el juego» («See the game»).
 
 **Formularios:** van a FormSubmit. Llevan los campos ocultos `_subject`, `Origen`, `_next` (que apunta a `gracias.html`) y `_template=table`, más el señuelo `_honey`.
 
@@ -163,6 +171,7 @@ Probados y descartados por recargar demasiado: la playa de props en la portada y
 - **Sol:** gira (40s). Pulsarlo cambia a modo noche; la luna entra girando.
 - **Dibujos sueltos:** girados entre −10° y −3°, asomando por una esquina de la tarjeta (`overflow: hidden`).
 - **Imágenes grandes:** con borde de 3px y sombra dura; en modo noche se oscurecen con `filter`.
+- **Todas las `<img>` llevan `width` y `height`** con su tamaño real (para que la página no salte al cargar), y su CSS pone `height: auto` si solo fija el ancho. Las que quedan por debajo de la primera pantalla llevan `loading="lazy"`; la imagen grande de la portada lleva `fetchpriority="high"`.
 
 No metas iconos genéricos, emojis ni ilustraciones que no sean del juego.
 
@@ -170,7 +179,8 @@ No metas iconos genéricos, emojis ni ilustraciones que no sean del juego.
 
 ## 8. Movimiento
 
-- **Hover:** `0.15–0.2s ease`.
+- **Hover:** `0.15–0.2s ease`. **Pulsar:** `0.08s`.
+- **Ojo con la lista de `transition` del cambio día/noche:** si un elemento que se mueve al pasar el ratón está en ella, vuelve a declarar su `transition` completa (con `transform`) después, o el movimiento deja de ser suave.
 - **Cambio de paleta día/noche:** `0.6s ease` sobre fondo, color, borde y sombra. Si añades un bloque con fondo propio, inclúyelo en esa lista de `transition`.
 - **Rebote del sol y la luna:** `cubic-bezier(0.34, 1.4, 0.64, 1)`.
 - **Todo lo que se mueva solo** (nubes, sol, estrellas) se apaga con `prefers-reduced-motion: reduce`.

@@ -34,7 +34,7 @@ POR_PAGINA = {
         ('Nuestro primer juego: <strong>Tourist Trap</strong>, un simulador de cocina tycoon en un chiringuito andaluz.',
          'Our first game: <strong>Tourist Trap</strong>, a cooking tycoon sim set in an Andalusian beach bar.'),
         ('▶ Ver gameplay', '▶ Watch gameplay'),
-        ('Descubre el juego', 'Discover the game'),
+        ('>Ver el juego<', '>See the game<'),
         ('alt="Arte principal de Tourist Trap"', 'alt="Tourist Trap key art"'),
         ('>En desarrollo<', '>In development<'),
         ('Simulador de Cocina Tycoon: lleva tu propio chiringuito andaluz, cocina a base de minijuegos y sobrevive a los clientes hambrientos.',
@@ -152,9 +152,9 @@ POR_PAGINA = {
         ('Usaremos tus datos solo para responderte.', 'We’ll only use your details to reply to you.'),
         ('Enviar mensaje', 'Send message'),
         ('>Kit de prensa<', '>Press kit<'),
-        ('Logo, key art, capturas y el gameplay alpha de Tourist Trap están en la página del juego.',
-         'Logo, key art, screenshots and the Tourist Trap alpha gameplay are on the game page.'),
-        ('Ir a Tourist Trap', 'Go to Tourist Trap'),
+        ('Logo, key art, capturas y el gameplay del último hito de Tourist Trap están en la página del juego.',
+         'Logo, key art, screenshots and the latest Tourist Trap milestone gameplay are on the game page.'),
+        ('>Ver el juego<', '>See the game<'),
         ('>También en<', '>Also on<'),
     ],
     'gracias.html': [
@@ -167,7 +167,7 @@ POR_PAGINA = {
         ('Hemos recibido tu mensaje y te responderemos lo antes posible.',
          'We’ve received your message and will get back to you as soon as we can.'),
         ('Volver al inicio', 'Back to home'),
-        ('Ver Tourist Trap', 'See Tourist Trap'),
+        ('>Ver el juego<', '>See the game<'),
     ],
 }
 
@@ -211,7 +211,7 @@ for page in PAGES:
             print(f'⚠️  {page}: ya no encuentro «{a[:70]}»'); avisos += 1
         en = en.replace(a, b)
     # Rutas: en/ está una carpeta más abajo
-    en = re.sub(r'(src|href)="(assets/|style\.css|favicon\.png|apple-touch-icon\.png)', r'\1="../\2', en)
+    en = re.sub(r'(src|href|poster)="(assets/|style\.css|favicon\.png|apple-touch-icon\.png)', r'\1="../\2', en)
     en = en.replace('<meta property="og:type"', '<meta property="og:locale" content="en_GB">\n<meta property="og:type"', 1)
 
     for linea in en.splitlines():
