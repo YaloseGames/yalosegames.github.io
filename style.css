@@ -125,17 +125,19 @@ main { max-width: 1400px; margin: 0 auto; }
 /* Minijuegos de cocina: cuatro animaciones con su nombre, mismo marco que la galería */
 .minigames { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
 .minigames figure { margin: 0; border: 3px solid var(--choco); box-shadow: 5px 5px 0 var(--peach); background: var(--choco); }
-.minigames img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.minigames img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .minigames figcaption { font-family: 'Lilita One', sans-serif; font-size: 16px; text-align: center; color: var(--cream); padding: 6px 4px 8px; }
-/* 5 minijuegos: en tablet 3 arriba y 2 más anchos abajo; en móvil de 2 en 2 y el último a todo el ancho */
+/* 5 minijuegos, todos del mismo tamaño: en tablet 3 arriba y 2 abajo centrados; en móvil de 2 en 2 y el último centrado */
 @media (max-width: 1200px) {
   .minigames { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .minigames figure { grid-column: span 2; }
-  .minigames figure:nth-child(n+4) { grid-column: span 3; }
+  .minigames figure:nth-child(4) { grid-column: 2 / span 2; }
+  .minigames figure:nth-child(5) { grid-column: 4 / span 2; }
 }
 @media (max-width: 600px) {
-  .minigames figure:nth-child(n) { grid-column: span 3; }
-  .minigames figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .minigames { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .minigames figure:nth-child(n) { grid-column: span 2; }
+  .minigames figure:last-child:nth-child(odd) { grid-column: 2 / span 2; }
 }
 /* El altavoz del vídeo asoma por encima del título: más aire para que no pise los minijuegos */
 .minigames + .block-title { margin-top: 90px; }
