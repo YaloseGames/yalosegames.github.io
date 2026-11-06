@@ -101,6 +101,8 @@ POR_PAGINA = {
         ('<figcaption>Tabla de cortar</figcaption>', '<figcaption>Chopping board</figcaption>'),
         ('<figcaption>Sartén</figcaption>', '<figcaption>Frying pan</figcaption>'),
         ('<figcaption>Espetos</figcaption>', '<figcaption>Sardine skewers</figcaption>'),
+        ('alt="Minijuego del aliño: la cuchara dispara a las especias"', 'alt="Seasoning minigame: the spoon shoots at the spices"'),
+        ('<figcaption>Aliño</figcaption>', '<figcaption>Seasoning</figcaption>'),
         ('alt="Servicio en sala"', 'alt="Serving the tables"'),
         ('alt="Clientes bajo el toldo"', 'alt="Customers under the awning"'),
         ('alt="La tienda Chiripop en el móvil"', 'alt="The Chiripop shop on the phone"'),
