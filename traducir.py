@@ -21,6 +21,10 @@ COMUN = [
     ('>Quiénes somos</a>', '>About us</a>'),
     ('>Contacto</a>', '>Contact</a>'),
     ('Web en construcción', 'Site under construction'),
+    ('Estudio indie de videojuegos en Málaga.', 'Indie video game studio from Málaga.'),
+    ('aria-label="La web"', 'aria-label="Site"'),
+    ('>La web<', '>Site<'),
+    ('>Síguenos<', '>Follow us<'),
     ('aria-label="Redes sociales"', 'aria-label="Social media"'),
 ]
 
@@ -30,23 +34,36 @@ POR_PAGINA = {
         ('content="YaloséGames — Estudio indie"', 'content="YaloséGames — Indie game studio"'),
         ('YaloséGames, estudio indie de videojuegos. Nuestro primer juego: Tourist Trap, un simulador de cocina tycoon en un chiringuito andaluz.',
          'YaloséGames, an indie video game studio. Our first game: Tourist Trap, a cooking tycoon sim set in an Andalusian beach bar.'),
-        ('Estudio indie de videojuegos', 'Indie video game studio'),
-        ('Nuestro primer juego: <strong>Tourist Trap</strong>, un simulador de cocina tycoon en un chiringuito andaluz.',
-         'Our first game: <strong>Tourist Trap</strong>, a cooking tycoon sim set in an Andalusian beach bar.'),
         ('▶ Ver gameplay', '▶ Watch gameplay'),
         ('>Ver el juego<', '>See the game<'),
         ('alt="Arte principal de Tourist Trap"', 'alt="Tourist Trap key art"'),
-        ('>En desarrollo<', '>In development<'),
         ('Simulador de Cocina Tycoon: lleva tu propio chiringuito andaluz, cocina a base de minijuegos y sobrevive a los clientes hambrientos.',
          'Cooking Tycoon Sim: run your own Andalusian beach bar, cook your way through minigames and survive hungry customers.'),
-        ('Ver el juego →', 'See the game →'),
-        ('<h2>Quiénes somos</h2>', '<h2>About us</h2>'),
         ('Siete personas entre programación, 3D y 2D haciendo nuestro primer juego.',
          'Seven people across programming, 3D and 2D making our first game.'),
-        ('Conoce al equipo →', 'Meet the team →'),
-        ('<h2>¿Hablamos?</h2>', '<h2>Let’s talk!</h2>'),
         ('Prensa, festivales, testers o simplemente saludar.', 'Press, festivals, playtesters or just saying hi.'),
-        ('Contactar →', 'Get in touch →'),
+        ('Nuestro primer juego, todavía en el horno: <strong>Tourist Trap</strong>, un simulador de cocina tycoon en un chiringuito andaluz.',
+         'Our first game, still in the oven: <strong>Tourist Trap</strong>, a cooking tycoon sim set in an Andalusian beach bar.'),
+        ('La <i>carta</i>', 'The <i>menu</i>'),
+        ('>Especialidades de la casa<', '>House specialities<'),
+        ('<span class="r2-dish">Quiénes somos</span>', '<span class="r2-dish">About us</span>'),
+        ('>Conoce al equipo<', '>Meet the team<'),
+        ('<span class="r2-dish">El blog</span>', '<span class="r2-dish">The blog</span>'),
+        ('Cómo va el desarrollo, contado por Rogelio Chiringelio.', 'How development is going, told by Rogelio Chiringelio.'),
+        ('<span class="r2-go">Leer</span>', '<span class="r2-go">Read</span>'),
+        ('<span class="r2-dish">¿Hablamos?</span>', '<span class="r2-dish">Let’s talk!</span>'),
+        ('<span class="r2-go">Contactar</span>', '<span class="r2-go">Get in touch</span>'),
+        ('Pregunte por el espeto del día · Cocina abierta hasta que se vaya el último turista',
+         'Ask about today’s sardine skewers · Kitchen open until the last tourist leaves'),
+        ('Minijuegos de <i>cocina</i>', 'Cooking <i>minigames</i>'),
+        ('alt="Minijuego de la sartén"', 'alt="Frying pan minigame"'),
+        ('alt="Minijuego de los espetos"', 'alt="Sardine skewer minigame"'),
+        ('alt="Minijuego del horno"', 'alt="Oven minigame"'),
+        ('alt="Minijuego del aliño"', 'alt="Seasoning minigame"'),
+        ('<figcaption>Sartén</figcaption>', '<figcaption>Frying pan</figcaption>'),
+        ('<figcaption>Espetos</figcaption>', '<figcaption>Sardine skewers</figcaption>'),
+        ('<figcaption>Horno</figcaption>', '<figcaption>Oven</figcaption>'),
+        ('<figcaption>Aliño</figcaption>', '<figcaption>Seasoning</figcaption>'),
     ],
     'tourist-trap.html': [
         ('Simulador de Cocina Tycoon: lleva tu propio chiringuito andaluz y sobrevive a los clientes hambrientos.',
@@ -139,8 +156,10 @@ POR_PAGINA = {
         ('Nuevo mensaje desde yalosegames.github.io"', 'Nuevo mensaje desde yalosegames.github.io (EN)"'),
         ('value="Web de YaloséGames · yalosegames.github.io"', 'value="Web de YaloséGames (inglés) · yalosegames.github.io/en"'),
         (f'value="{SITE}/gracias.html"', f'value="{SITE}/en/gracias.html"'),
-        ('<span>Nombre</span>', '<span>Name</span>'),
-        ('<span>Correo</span>', '<span>Email</span>'),
+        ('>Postal desde el chiringuito<', '>A postcard from the beach bar<'),
+        ('Para: <strong>YaloséGames</strong><br>Málaga, España', 'To: <strong>YaloséGames</strong><br>Málaga, Spain'),
+        ('<span>Tu nombre</span>', '<span>Your name</span>'),
+        ('<span>Tu correo</span>', '<span>Your email</span>'),
         ('title="Escribe un correo válido, por ejemplo nombre@dominio.com"', 'title="Enter a valid email, e.g. name@domain.com"'),
         ('Por ejemplo: nombre@dominio.com', 'For example: name@domain.com'),
         ('<span>Motivo</span>', '<span>Reason</span>'),
@@ -213,7 +232,7 @@ for page in PAGES:
             print(f'⚠️  {page}: ya no encuentro «{a[:70]}»'); avisos += 1
         en = en.replace(a, b)
     # Rutas: en/ está una carpeta más abajo
-    en = re.sub(r'(src|href|poster)="(assets/|style\.css|favicon\.png|apple-touch-icon\.png)', r'\1="../\2', en)
+    en = re.sub(r'(src|href|poster)="(assets/|style\.css|rediseno\.css|favicon\.png|apple-touch-icon\.png)', r'\1="../\2', en)
     en = en.replace('<meta property="og:type"', '<meta property="og:locale" content="en_GB">\n<meta property="og:type"', 1)
 
     for linea in en.splitlines():

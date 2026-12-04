@@ -4,6 +4,19 @@ Ficha del sistema de diseño de la web del estudio. **Léela antes de tocar cual
 
 ---
 
+## 0. Rediseño (diciembre 2026)
+
+Encima de `style.css` va **`rediseno.css`** en todas las páginas (y en `_layouts/base.html` para el blog), con `class="r2"` en el `<body>`. Lo que cambia respecto a lo que se describe más abajo:
+
+- **Fuente de títulos:** Fraunces (Google Fonts). El logo grande de la portada conserva su rótulo; en la barra va solo el símbolo (`logo-yalose-simbolo.webp`).
+- **Botones:** fuera los bloques con sombra dura. Principal = píldora lisa (`.btn-sea`); secundario = enlace subrayado con flecha (`.btn-line`). Nada de tickets ni de puntitos de «estado».
+- **Portada:** la carta del chiringuito (papel con arrugas de ambientCG Paper003, CC0, y esquinas gastadas) con props dibujados del juego; los minijuegos como polaroids.
+- **Contacto:** el formulario es una postal recta (los renglones se rompen si se gira). El sello rota cada 30 s entre los 13 «Comiditas» de `assets/img/deco/sellos/` (CSS, sin JavaScript).
+- **Pie:** marca, «La web», «Síguenos» con nombres y una palmera. El toldo de arriba es un ribete fino.
+- Al cambiar el CSS: `python versionar.py` (versiona `style.css` y `rediseno.css`). Al cambiar textos: `python traducir.py`.
+
+---
+
 ## 1. Personalidad
 
 Un **chiringuito de playa malagueño dibujado a mano**, sacado de Tourist Trap: toldo de rayas, azulejo andaluz, cielo, sol que gira, platos del juego.

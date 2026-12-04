@@ -1,0 +1,393 @@
+/* =====================================================================
+   REDISEÑO (diciembre 2026). Va DESPUÉS de style.css en todas las páginas (body.r2) y solo pisa lo que cambia.
+   Ficha en DISEÑO.md, apartado «Rediseño». Resumen:
+   - Títulos en Fraunces (Google Fonts, OFL); el logo grande conserva su rótulo original.
+   - Sin botones cuadrados con sombra dura: el principal es una píldora lisa y el secundario un enlace subrayado.
+   - Portada: la carta del chiringuito en papel (arrugas de ambientCG Paper003, CC0) y los minijuegos como polaroids.
+   - Contacto: el formulario es una postal con los sellos «Comiditas» de YaloséGames, que rotan cada 30 s.
+   - Pie nuevo con marca, enlaces y redes con nombre; toldo fino como ribete bajo la barra.
+   Después de cambiar este archivo: python versionar.py
+   ===================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..900,0..100,0..1&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap');
+
+/* ---------- Fuentes ---------- */
+.page {
+  --titulo: 'Fraunces';
+  --titulo-fvs: "SOFT" 100, "WONK" 1;
+  --titulo-peso: 800;
+  --ui: 'Bricolage Grotesque';
+}
+
+.page :is(h1, h2, h3, .page-title, .section-title, .block-title, .menu-title, .menu-grid span, .teaser h2,
+          .post-card h2, .post-body h2, .post-body h3, .team strong, .cast-grid span, .lost-big, .post-empty,
+          .minigames figcaption, .chalkboard figcaption, .r2-title, .r2-dish) {
+  font-family: var(--titulo), 'Lilita One', serif;
+  font-weight: var(--titulo-peso);
+  font-variation-settings: var(--titulo-fvs);
+  font-optical-sizing: auto;
+}
+.page :is(.nav a, .btn, .hero-kicker, .r2-kicker, .page-sub, .foot-nav a, .field span, .feature-label, .badge,
+          .sticker, .wip, .post-num, .post-date, .lang-switch, .r2-go, .r2-n, .teaser-go) {
+  font-family: var(--ui), 'Inter', sans-serif;
+  font-variation-settings: "wdth" 90;
+}
+
+/* Títulos de página: sin contorno ni sombra 3D, letra llena */
+.page .page-title {
+  color: var(--choco); -webkit-text-stroke: 0; text-shadow: none;
+  letter-spacing: -0.02em; line-height: 0.95;
+}
+.page :is(.section-title, .block-title) { text-transform: none; letter-spacing: -0.01em; }
+.page .section-title { color: var(--choco); }
+.page .page-sub { font-weight: 600; letter-spacing: 0.01em; }
+
+/* ---------- Barra superior ---------- */
+.page .topbar { border-bottom: 0; padding-top: 12px; padding-bottom: 12px; }
+.page .brand { gap: 8px; color: var(--choco); }
+.page .brand img { height: 48px; transition: transform 0.3s cubic-bezier(0.34, 1.4, 0.64, 1); }
+.page .brand:hover img { transform: rotate(-8deg); }
+.r2-title i { font-style: italic; }
+
+.page .nav a {
+  font-size: 17px; font-weight: 700; border-bottom: 0; padding: 6px 8px;
+  text-decoration: underline 0.16em transparent; text-underline-offset: 0.35em;
+  transition: text-decoration-color 0.2s ease, color 0.2s ease;
+}
+.page .nav a:hover { text-decoration-color: var(--peach); }
+.page .nav a.is-active { text-decoration: underline wavy 0.09em var(--choco); text-underline-offset: 0.4em; }
+/* «Contacto» deja de ser un botón: va como el resto, solo que en azul mar */
+.page .nav a.nav-cta, .page .nav a.nav-cta:hover, .page .nav a.nav-cta:active {
+  background: none; color: var(--sea); border: 0; box-shadow: none; transform: none; padding: 6px 8px;
+}
+.page .lang-switch { border: 0; box-shadow: none; background: none; text-decoration: underline 0.12em var(--peach); text-underline-offset: 0.3em; font-weight: 800; transform: none; }
+
+/* ---------- Botones ---------- */
+/* Principal: píldora lisa, como «Enviar mensaje» */
+.page .btn {
+  position: relative; display: inline-flex; align-items: center; gap: 0.5em;
+  font-size: clamp(15px, 1.05vw, 19px); font-weight: 700; letter-spacing: 0.01em;
+  border: 0; box-shadow: none; padding: 0.9em 1.7em;
+  transition: transform 0.2s cubic-bezier(0.34, 1.4, 0.64, 1), background-color 0.6s ease, color 0.6s ease;
+}
+.page .btn-sea { background: var(--sea); color: var(--cream); border-radius: 999px; }
+.page .btn-sea:hover { transform: translateY(-1px); filter: brightness(0.9); box-shadow: none; }
+.page .btn-sea:active { transform: translateY(1px); box-shadow: none; transition-duration: 0.08s; }
+/* Anterior / siguiente del blog: la flecha ya va en el texto */
+.page .post-nav .btn-line::after { content: none; }
+/* Secundario: enlace con subrayado gordo de rotulador */
+.page .btn-line {
+  background: none; color: var(--choco); padding: 0.4em 0.1em;
+  text-decoration: underline 0.22em var(--peach); text-underline-offset: 0.28em; text-decoration-skip-ink: none;
+}
+.page .btn-line { display: inline-block; }
+.page .btn-line::after { content: '→'; display: inline-block; margin-left: 0.4em; text-decoration: none; transition: transform 0.2s ease; }
+.page .btn-line:hover { transform: none; box-shadow: none; text-decoration-color: var(--sky); }
+.page .btn-line:hover::after { transform: translateX(4px); }
+.page .btn-line:active { transform: translateY(1px); box-shadow: none; }
+
+/* ---------- Tarjetas: sin borde ni sombra dura ---------- */
+.page :is(.teaser, .post-card, .contact-card, .team li, .menu) { border: 0; box-shadow: none; }
+.page :is(.teaser, .post-card):hover { transform: translateY(-4px); box-shadow: none; }
+.page :is(.teaser, .post-card):active { transform: translateY(-1px); box-shadow: none; }
+.page :is(.sticker, .badge, .feature-label, .wip, .post-num, .post-date) { border: 0; box-shadow: none; }
+.page .tiles-band { border-top-width: 0; border-bottom-width: 0; }
+
+/* =====================================================================
+   PORTADA NUEVA (index-rediseno.html)
+   ===================================================================== */
+.r2-kicker { margin: 0; font-size: clamp(13px, 0.95vw, 17px); font-weight: 700; letter-spacing: 0.04em; color: var(--brown); }
+
+/* Marca + nombre en dos líneas, «Games» en cursiva */
+.r2-word {
+  margin: 0; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 0.12em;
+  font-size: clamp(64px, 8.2vw, 156px); line-height: 0.84; letter-spacing: -0.035em; color: var(--choco);
+}
+.r2-mark { grid-row: 1 / 3; align-self: center; width: 1.474em; height: 1.72em; object-fit: contain; margin-right: 0.04em; transform: rotate(-5deg);
+           transition: transform 0.4s cubic-bezier(0.34, 1.4, 0.64, 1); }
+.r2-word:hover .r2-mark { transform: rotate(4deg) translateY(-0.04em); }
+.r2-word-1 { align-self: end; }
+.r2-word-2 { font-style: italic; color: var(--cream); margin-left: 0.35em; -webkit-text-stroke: 0; }
+.r2-hero .hero-sub { font-size: clamp(17px, 1.25vw, 23px); max-width: 26em; color: var(--choco); }
+.r2-hero .hero-actions { align-items: center; gap: 22px 30px; }
+
+.r2-hero .hero-art { border-left: 0; }
+
+/* Toldo más fino: queda como ribete bajo la barra, sin comerse la portada */
+.r2 .awning { height: 18px; background: repeating-linear-gradient(90deg, var(--peach) 0 40px, var(--cream) 40px 80px); border-bottom-width: 2px; }
+.r2 .awning::after { height: 20px;
+  background: radial-gradient(circle at 20px 0, var(--peach) 17px, var(--choco) 17.5px 19.5px, transparent 20px) 0 0 / 80px 20px repeat-x,
+              radial-gradient(circle at 60px 0, var(--cream) 17px, var(--choco) 17.5px 19.5px, transparent 20px) 0 0 / 80px 20px repeat-x; }
+
+/* ---------- Bloques de la portada ---------- */
+.r2-main { max-width: 1400px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 64px); }
+.r2-title { margin: 0; font-size: clamp(40px, 5.4vw, 84px); line-height: 0.95; letter-spacing: -0.03em; color: var(--choco); }
+.r2-title i { color: var(--sea); }
+.r2-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; }
+
+/* Minijuegos como fotos sueltas sobre la mesa */
+.r2-kitchen { padding-top: clamp(56px, 7vw, 100px); }
+.r2-polaroids { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); margin-top: 34px; }
+.r2-polaroids figure {
+  margin: 0; background: #fffdf6; padding: 10px 10px 0; transform: rotate(var(--g, -2deg));
+  box-shadow: 0 1px 0 rgba(62, 19, 15, 0.08), 0 14px 26px -16px rgba(62, 19, 15, 0.45);
+  transition: transform 0.3s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+.r2-polaroids figure:nth-child(2) { --g: 1.5deg; margin-top: 22px; }
+.r2-polaroids figure:nth-child(3) { --g: -1deg; }
+.r2-polaroids figure:nth-child(4) { --g: 2.5deg; margin-top: 14px; }
+.r2-polaroids figure:hover { transform: rotate(0deg) scale(1.04); z-index: 2; }
+.r2-polaroids img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.r2-polaroids figcaption { padding: 10px 4px 14px; text-align: center; font-family: var(--titulo), serif; font-weight: var(--titulo-peso);
+                           font-variation-settings: var(--titulo-fvs); font-style: italic; font-size: clamp(18px, 1.5vw, 24px); color: #3e130f; }
+
+/* La carta: lista con puntos guía, como el menú de un chiringuito */
+.r2-menu { padding-top: clamp(64px, 8vw, 120px); }
+.r2-carta { list-style: none; margin: 24px 0 0; padding: 0; border-top: 2px solid var(--choco); }
+.r2-carta li { border-bottom: 2px solid var(--choco); }
+.r2-carta a {
+  position: relative; display: grid; grid-template-columns: 2.6em clamp(76px, 7.5vw, 112px) auto 1fr auto; grid-template-areas: "n art dish dots go" "n art desc desc ."; column-gap: 18px; row-gap: 6px;
+  align-items: baseline; padding: clamp(18px, 2.2vw, 30px) 0; text-decoration: none; color: var(--choco); overflow: hidden;
+}
+.r2-n { grid-area: n; font-size: 14px; font-weight: 800; color: var(--brown); font-variant-numeric: tabular-nums; }
+.r2-dish { grid-area: dish; font-size: clamp(30px, 3.6vw, 56px); line-height: 1; letter-spacing: -0.025em; transition: transform 0.3s ease, color 0.2s ease; }
+.r2-dots { grid-area: dots; align-self: end; height: 0.5em; margin-bottom: 0.45em; background: radial-gradient(circle, var(--brown) 1.6px, transparent 2px) 0 50% / 12px 6px repeat-x; opacity: 0.6; }
+.r2-go { grid-area: go; font-size: clamp(14px, 1.05vw, 17px); font-weight: 800; white-space: nowrap; text-decoration: underline 0.18em var(--peach); text-underline-offset: 0.3em; }
+.r2-desc { grid-area: desc; max-width: 44em; font-size: clamp(15px, 1.1vw, 18px); line-height: 1.55; font-weight: 500; color: var(--brown); }
+.r2-prop { grid-area: art; align-self: center; justify-self: center; width: 100%; height: clamp(64px, 6.5vw, 100px); object-fit: contain;
+  transform: rotate(-6deg); transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1); }
+.r2-carta li:nth-child(even) .r2-prop { transform: rotate(5deg); }
+/* La tele es estrecha y con antenas: necesita más alto para verse igual que las demás */
+.r2-prop.r2-prop-tele { height: clamp(84px, 8.6vw, 130px); }
+.r2-carta a:hover .r2-dish, .r2-carta a:focus-visible .r2-dish { transform: translateX(10px); color: var(--sea); }
+.r2-carta a:hover .r2-prop, .r2-carta a:focus-visible .r2-prop { transform: rotate(4deg) scale(1.12); }
+.r2-carta a:hover .r2-go { text-decoration-color: var(--sky); }
+
+.r2 main + .tiles-band { margin-top: clamp(70px, 8vw, 120px); }
+
+/* ---------- Noche ---------- */
+#night:checked ~ .page .r2-word-2 { color: var(--peach); }
+#night:checked ~ .page .r2-polaroids figure { background: #fff5dc; }
+#night:checked ~ .page .btn-sea { color: #121a33; }
+
+/* ---------- Móvil ---------- */
+@media (max-width: 800px) {
+  .page .nav a { font-size: 15px; padding: 6px 5px; }
+  .page .brand img { height: 38px; }
+  .r2-word { font-size: clamp(52px, 17vw, 96px); }
+  .r2-polaroids { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .r2-polaroids figure:nth-child(n) { margin-top: 0; }
+  .r2-carta a { grid-template-columns: 64px minmax(0, 1fr); grid-template-areas: "art dish" "art desc" "art go"; column-gap: 12px; }
+  .r2-go { justify-self: start; margin-top: 4px; }
+  .r2-n { display: none; }
+  .r2-prop { height: 58px; }
+  .r2-prop.r2-prop-tele { height: 76px; }
+  .r2-dots { display: none; }
+}
+/* Redes del pie: iconos sueltos, sin baldosa ni sombra dura */
+.r2 .foot-social a, .r2 .foot-social a:hover, .r2 .foot-social a:active { background: none; box-shadow: none; color: var(--cream); border-radius: 50%; }
+.r2 .foot-social a:hover { color: var(--peach); transform: rotate(-8deg) scale(1.12); }
+
+/* Subpáginas: fuera marcos gruesos y sombras duras en vídeo, galerías y blog */
+.r2 .feature, .r2 .video, .r2 .gallery a, .r2 .gallery-vid, .r2 .post-cover, .r2 .post-body img, .r2 .post-body video {
+  border: 0; border-radius: 14px; overflow: hidden; box-shadow: 0 18px 40px -18px rgba(62, 19, 15, 0.45); }
+.r2 .minigames figure { border: 0; background: #fffdf6; padding: 8px 8px 0; border-radius: 3px;
+  box-shadow: 0 14px 30px -14px rgba(62, 19, 15, 0.4); transform: rotate(var(--g, -1.2deg)); transition: transform 0.25s ease; }
+.r2 .minigames figure:nth-child(even) { --g: 1.3deg; }
+.r2 .minigames figure:hover { transform: rotate(0) translateY(-4px); }
+.r2 .post-body blockquote { border: 0; border-left: 4px solid var(--peach); box-shadow: none; transform: none; border-radius: 0 10px 10px 0; }
+.r2 .sticker { border: 0; box-shadow: none; }
+/* Formulario: campos con línea, sin baldosa */
+.r2 .field input, .r2 .field select, .r2 .field textarea { border: 2px solid rgba(62, 19, 15, 0.18); border-radius: 10px; box-shadow: none; }
+.r2 .field input:focus, .r2 .field select:focus, .r2 .field textarea:focus { border-color: var(--sea); box-shadow: 0 0 0 3px rgba(31, 122, 140, 0.18); }
+.r2 .field input:user-invalid, .r2 .field select:user-invalid, .r2 .field textarea:user-invalid { border-color: #c4122f; box-shadow: none; }
+#night:checked ~ .page .field input, #night:checked ~ .page .field select, #night:checked ~ .page .field textarea { border-color: rgba(255, 245, 220, 0.22); }
+
+@media (max-width: 600px) {
+  .page .nav { gap: 2px; flex-wrap: nowrap; }
+  .page .nav a { font-size: 14px; padding: 6px 4px; white-space: nowrap; font-variation-settings: "wdth" 75; }
+}
+
+/* Logo original intacto: que nunca se deforme en pantallas estrechas */
+.r2 .studio-logo img { object-fit: contain; }
+
+/* ---------- Contacto: el formulario es una postal ---------- */
+.r2 .contact { grid-template-columns: minmax(0, 1fr); gap: clamp(40px, 5vw, 72px); max-width: 1080px; margin-inline: auto; }
+.r2-postal {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  background: #fffdf6; color: #3e130f; border-radius: 6px;
+  box-shadow: 0 2px 0 rgba(62, 19, 15, 0.06), 0 28px 60px -28px rgba(62, 19, 15, 0.45);
+  --tinta: #3e130f; --tinta-suave: #632f22; --linea: rgba(31, 111, 139, 0.18);
+}
+.r2-postal > div { padding: clamp(24px, 3.2vw, 48px); }
+.r2-postal-msg { display: flex; flex-direction: column; gap: 14px; border-right: 2px dashed rgba(62, 19, 15, 0.2); }
+.r2-postal-addr { display: flex; flex-direction: column; gap: 18px; }
+.r2-postal-kicker { margin: 0; font: 700 13px var(--ui), sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #1f6f8b; }
+.r2-postal .block-title { margin: 0; color: var(--tinta); }
+.r2-postal-intro { margin: 0; font-size: 17px; line-height: 1.55; font-weight: 500; color: var(--tinta-suave); max-width: 26em; }
+.r2-postal .field span { font: 600 14px var(--ui), sans-serif; color: var(--tinta-suave); }
+/* Mensaje: escrito sobre las líneas de la postal */
+.r2-postal .field-msg { flex: 1; }
+.r2-postal .field-msg textarea {
+  flex: 1; min-height: 230px; padding: 0 2px; border: 0; border-radius: 0; background: transparent; color: var(--tinta);
+  font-size: 18px; line-height: 34px; resize: vertical;
+  background-image: repeating-linear-gradient(transparent 0 32px, var(--linea) 32px 34px); background-attachment: local;
+}
+/* Dirección: renglones */
+.r2-postal-addr .field input, .r2-postal-addr .field select {
+  border: 0; border-bottom: 2px solid var(--linea); border-radius: 0; background: transparent; color: var(--tinta); padding: 6px 2px; font-size: 17px;
+}
+.r2-postal .field input:focus, .r2-postal .field select:focus, .r2-postal .field textarea:focus { box-shadow: none; border-color: #1f6f8b; background-color: rgba(138, 214, 227, 0.12); }
+.r2-postal .field-msg textarea:focus { background-color: rgba(138, 214, 227, 0.08); }
+.r2-postal .field input:user-invalid, .r2-postal .field select:user-invalid { border-color: #c4122f; box-shadow: none; }
+.r2-postal .field-help, .r2-postal .form-note { color: var(--tinta-suave); }
+.r2-para { margin: 0 0 6px; font-size: 16px; line-height: 1.5; color: var(--tinta-suave); }
+.r2-para strong { color: var(--tinta); }
+/* Sello: uno de la colección «Comiditas» de YaloséGames */
+.r2-postal-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+/* Los 13 sellos apilados; cada 30 s se pega otro */
+.r2-postal-sellos { display: grid; flex: none; width: 116px; transform: rotate(4deg); }
+.r2-sello { grid-area: 1 / 1; display: block; width: 100%; height: auto; opacity: 0; filter: drop-shadow(0 3px 4px rgba(62, 19, 15, 0.25));
+  animation: r2-sello 390s linear infinite; }
+.r2-sello:nth-child(1) { animation-delay: 0s; }
+.r2-sello:nth-child(2) { animation-delay: -360s; }
+.r2-sello:nth-child(3) { animation-delay: -330s; }
+.r2-sello:nth-child(4) { animation-delay: -300s; }
+.r2-sello:nth-child(5) { animation-delay: -270s; }
+.r2-sello:nth-child(6) { animation-delay: -240s; }
+.r2-sello:nth-child(7) { animation-delay: -210s; }
+.r2-sello:nth-child(8) { animation-delay: -180s; }
+.r2-sello:nth-child(9) { animation-delay: -150s; }
+.r2-sello:nth-child(10) { animation-delay: -120s; }
+.r2-sello:nth-child(11) { animation-delay: -90s; }
+.r2-sello:nth-child(12) { animation-delay: -60s; }
+.r2-sello:nth-child(13) { animation-delay: -30s; }
+@keyframes r2-sello {
+  0% { opacity: 0; transform: scale(1.12) rotate(-4deg); }
+  0.154% { opacity: 1; transform: none; }
+  7.538% { opacity: 1; transform: none; }
+  7.692%, 100% { opacity: 0; transform: none; }
+}
+/* Botón de enviar: un botón normal, claro y redondo */
+.r2-enviar {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 0.6em; margin-top: 4px; cursor: pointer;
+  font: 700 18px var(--ui), sans-serif; color: #fff5dc; background: #1f6f8b; border: 0; border-radius: 999px; padding: 0.85em 1.6em;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.r2-enviar span { transition: transform 0.2s ease; }
+.r2-enviar:hover { background: #17576e; }
+.r2-enviar:hover span { transform: translateX(4px); }
+.r2-enviar:active { transform: translateY(1px); }
+.r2-enviar:focus-visible { outline: 3px solid #f0bc5e; outline-offset: 3px; }
+/* Debajo de la postal: prensa y redes, sin cajas */
+.r2 .contact-side { flex-direction: row; gap: clamp(28px, 4vw, 64px); }
+.r2 .contact-side .contact-card { flex: 1; background: none; padding: 26px 0 0; border-top: 2px solid var(--choco); overflow: visible; }
+.r2 .contact-press .press-radio { top: auto; bottom: -6px; right: 0; width: 132px; transform: rotate(6deg); }
+.r2 .contact-press p { padding-right: 0; max-width: 30em; }
+.r2 .contact-press .contact-stars { padding-right: 150px; }
+.r2 .contact-also .contact-links { flex-direction: column; align-items: flex-start; gap: 10px; }
+.r2 .contact-also .btn-line { padding: 0.2em 0; font-size: 17px; }
+@media (max-width: 800px) {
+  .r2-postal { grid-template-columns: minmax(0, 1fr); transform: none; }
+  .r2-postal-msg { border-right: 0; border-bottom: 2px dashed rgba(62, 19, 15, 0.2); }
+  .r2-postal-addr { order: 1; }
+  .r2-postal-sellos { width: 88px; }
+  .r2 .contact-side { flex-direction: column; }
+  .r2 .contact-press .press-radio { width: 96px; }
+  .r2 .contact-press .contact-stars { padding-right: 104px; }
+  .r2 .contact-press .contact-stars img { width: 30px; }
+}
+
+/* ---------- La carta, en papel de chiringuito ---------- */
+.r2-menucard {
+  /* Tinta fija: el papel no cambia de noche */
+  --choco: #3e130f; --brown: #632f22; --sea: #1f6f8b; --peach: #ebb38c; --sky: #8ad6e3;
+  position: relative; max-width: 1080px; margin: 34px auto 0; padding: clamp(56px, 6vw, 84px) clamp(22px, 5vw, 72px) clamp(30px, 3.5vw, 48px);
+  color: var(--choco); border-radius: 6px;
+  background-color: #f6e7c8;
+  /* Grano de papel + esquinas y bordes blanquecinos de tanto manosearla + una mancha de aceite */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.2  0 0 0 0 0.1  0 0 0 0.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 0 0, #fffdf6, rgba(255, 253, 246, 0.75) 50px, transparent 170px),
+    radial-gradient(circle at 100% 0, #fffdf6, rgba(255, 253, 246, 0.7) 40px, transparent 140px),
+    radial-gradient(circle at 0 100%, #fffdf6, rgba(255, 253, 246, 0.7) 44px, transparent 150px),
+    radial-gradient(circle at 100% 100%, #fffdf6, rgba(255, 253, 246, 0.8) 56px, transparent 190px),
+    radial-gradient(ellipse 34% 20% at 14% 86%, rgba(196, 140, 60, 0.12), transparent 70%);
+  box-shadow: inset 0 0 30px 6px rgba(255, 251, 240, 0.75), 0 2px 0 rgba(62, 19, 15, 0.08), 0 30px 60px -30px rgba(62, 19, 15, 0.55);
+}
+/* Arrugas y pliegues de papel (ambientCG Paper003, CC0), multiplicados: el blanco no cambia nada */
+.r2-menucard::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: url('assets/img/deco/papel-arrugas-suave.webp') 0 0 / 1000px 1000px repeat; mix-blend-mode: multiply; opacity: 0.35;
+}
+/* Doble filete de imprenta */
+.r2-menucard::before {
+  content: ''; position: absolute; inset: 12px; pointer-events: none; border: 2px solid rgba(62, 19, 15, 0.75);
+  outline: 1px solid rgba(62, 19, 15, 0.45); outline-offset: -7px; border-radius: 2px;
+}
+.r2-menucard-guirnalda {
+  position: absolute; top: -34px; left: 50%; width: clamp(200px, 26vw, 320px); height: auto; transform: translateX(-50%) rotate(-2deg);
+  pointer-events: none; z-index: 2; filter: drop-shadow(0 6px 6px rgba(62, 19, 15, 0.2));
+}
+.r2-menucard-head { position: relative; text-align: center; padding-top: clamp(34px, 4.2vw, 58px); }
+.r2-menucard .r2-title { color: var(--choco); font-size: clamp(52px, 7vw, 104px); }
+.r2-menucard .r2-title i { color: var(--sea); }
+/* Adorno: rayita, estrella, rayita */
+.r2-menucard-sub {
+  display: flex; align-items: center; justify-content: center; gap: 14px; margin: 14px 0 0;
+  font-family: var(--titulo), serif; font-style: italic; font-weight: 500; font-size: clamp(17px, 1.4vw, 21px); color: var(--brown);
+}
+.r2-menucard-sub::before, .r2-menucard-sub::after { content: ''; width: clamp(34px, 6vw, 80px); height: 2px; background: currentColor; opacity: 0.55; }
+.r2-menucard .r2-carta { position: relative; margin-top: clamp(24px, 3vw, 40px); border-top: 0; }
+.r2-menucard .r2-carta li { border-bottom: 1.5px dashed rgba(62, 19, 15, 0.35); }
+.r2-menucard .r2-carta li:last-child { border-bottom: 0; }
+.r2-menucard .r2-dots { opacity: 0.75; }
+.r2-menucard .r2-go { text-decoration-color: rgba(31, 111, 139, 0.45); }
+.r2-menucard .r2-carta a:hover .r2-go { text-decoration-color: var(--sea); }
+.r2-menucard .r2-n { color: var(--sea); }
+.r2-menucard-pie {
+  position: relative; margin: clamp(18px, 2.4vw, 30px) 0 0; padding-top: 18px; border-top: 2px solid rgba(62, 19, 15, 0.75);
+  text-align: center; font-family: var(--titulo), serif; font-style: italic; font-weight: 500; font-size: clamp(15px, 1.15vw, 18px); color: var(--brown);
+}
+@media (max-width: 800px) {
+  .r2-menucard { transform: none; padding-inline: 22px; }
+  .r2-menucard::before { inset: 8px; }
+  .r2-menucard-guirnalda { top: -24px; }
+}
+
+/* ---------- Pie ---------- */
+.r2 .r2-foot {
+  position: relative; overflow: hidden; display: block; padding: clamp(48px, 6vw, 80px) clamp(150px, 15vw, 230px) 28px clamp(20px, 5vw, 64px);
+  color: #fff5dc; font-size: 16px; font-weight: 500;
+}
+.r2-foot-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); gap: 40px clamp(24px, 4vw, 64px); max-width: 1280px; margin: 0 auto; }
+.r2-foot-brand { display: flex; align-items: center; gap: 18px; align-self: start; }
+.r2-foot-brand img { width: clamp(72px, 7vw, 96px); height: auto; flex: none; }
+.r2-foot-name { margin: 0; font-family: var(--titulo), serif; font-weight: var(--titulo-peso); font-variation-settings: var(--titulo-fvs); font-size: clamp(28px, 2.6vw, 38px); line-height: 1; letter-spacing: -0.02em; }
+.r2-foot-tag { margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: rgba(255, 245, 220, 0.75); max-width: 22em; }
+.r2-foot-col { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.r2-foot-h { margin: 0 0 4px; font: 800 13px var(--ui), sans-serif; font-variation-settings: "wdth" 90; letter-spacing: 0.14em; text-transform: uppercase; color: #ebb38c; }
+.r2-foot-col a { color: #fff5dc; text-decoration: none; font-weight: 600; background: linear-gradient(#ebb38c, #ebb38c) 0 100% / 0 2px no-repeat; transition: background-size 0.25s ease, color 0.2s ease; padding-bottom: 2px; }
+.r2-foot-col a:hover, .r2-foot-col a:focus-visible { color: #ebb38c; background-size: 100% 2px; }
+.r2-foot-redes a { display: inline-flex; align-items: center; gap: 10px; }
+.r2-foot-redes svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+.r2-foot-base {
+  position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px 24px;
+  max-width: 1280px; margin: clamp(40px, 5vw, 64px) auto 0; padding-top: 22px; border-top: 1px solid rgba(255, 245, 220, 0.18);
+  font-size: 14px; color: rgba(255, 245, 220, 0.7);
+}
+.r2-foot-wip { color: #ebb38c; font-weight: 700; }
+.r2-foot-palmera { position: absolute; right: clamp(-60px, -3vw, -20px); bottom: -24px; width: clamp(150px, 16vw, 230px); height: auto; opacity: 0.9; transform: rotate(-4deg); transform-origin: bottom center; pointer-events: none; }
+@media (max-width: 900px) {
+  .r2-foot-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .r2-foot-brand { grid-column: 1 / -1; }
+  .r2 .r2-foot { padding-right: clamp(20px, 5vw, 64px); }
+  .r2-foot-palmera { width: 130px; right: -40px; opacity: 0.55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .r2-sello { animation: none; }
+  .r2-sello:first-child { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .r2-polaroids figure, .r2-prop, .r2-dish { transition: none; }
+}
