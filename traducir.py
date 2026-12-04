@@ -13,6 +13,7 @@ SITE = 'https://yalosegames.github.io'
 
 # ---------------------------------------------------------------- Traducciones
 COMUN = [
+    ('assets/img/og-yalosegames.jpg"', 'assets/img/og-yalosegames-en.jpg"'),
     ('<html lang="es">', '<html lang="en">'),
     ('aria-label="Modo noche"', 'aria-label="Night mode"'),
     ('aria-label="Principal"', 'aria-label="Main"'),

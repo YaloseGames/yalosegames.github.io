@@ -15,11 +15,11 @@
 {% endif %}<meta property="og:type" content="{% if page.numero != nil %}article{% else %}website{% endif %}">
 <meta property="og:title" content="{{ page.title | escape }} — YaloséGames">
 <meta property="og:description" content="{{ page.resumen | default: desc | escape }}">
-<meta property="og:image" content="{{ site.url }}{{ page.portada | default: '/assets/img/keyart.jpg' }}">
+{% if en %}{% assign og = '/assets/img/og-yalosegames-en.jpg' %}{% else %}{% assign og = '/assets/img/og-yalosegames.jpg' %}{% endif %}<meta property="og:image" content="{{ site.url }}{{ page.portada | default: og }}">
 <link rel="alternate" hreflang="{% if en %}es{% else %}en{% endif %}" href="{{ site.url }}{{ alt }}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/style.css?v=99a2cde2">
-<link rel="stylesheet" href="/rediseno.css?v=4e32e7aa">
+<link rel="stylesheet" href="/rediseno.css?v=a2676392">
 </head>
 <body class="p-blog r2">
 

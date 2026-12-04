@@ -150,7 +150,8 @@
 }
 .r2-n { grid-area: n; font-size: 14px; font-weight: 800; color: var(--brown); font-variant-numeric: tabular-nums; }
 .r2-dish { grid-area: dish; font-size: clamp(30px, 3.6vw, 56px); line-height: 1; letter-spacing: -0.025em; transition: transform 0.3s ease, color 0.2s ease; }
-.r2-dots { grid-area: dots; align-self: end; height: 0.5em; margin-bottom: 0.45em; background: radial-gradient(circle, var(--brown) 1.6px, transparent 2px) 0 50% / 12px 6px repeat-x; opacity: 0.6; }
+/* Los puntos van en la línea base del plato y del enlace (sin texto, su base es el borde de abajo) */
+.r2-dots { grid-area: dots; align-self: baseline; height: 6px; transform: translateY(-0.28em); background: radial-gradient(circle, var(--brown) 1.6px, transparent 2px) 0 50% / 12px 6px repeat-x; opacity: 0.6; }
 .r2-go { grid-area: go; font-size: clamp(14px, 1.05vw, 17px); font-weight: 800; white-space: nowrap; text-decoration: underline 0.18em var(--peach); text-underline-offset: 0.3em; }
 .r2-desc { grid-area: desc; max-width: 44em; font-size: clamp(15px, 1.1vw, 18px); line-height: 1.55; font-weight: 500; color: var(--brown); }
 .r2-prop { grid-area: art; align-self: center; justify-self: center; width: 100%; height: clamp(64px, 6.5vw, 100px); object-fit: contain;
