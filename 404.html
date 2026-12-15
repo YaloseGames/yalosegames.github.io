@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡Nos hemos mudado! · YaloséGames</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://yalosegames.com/">
+<link rel="icon" type="image/webp" href="/logo-yalose-simbolo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,800,100,1&family=Bricolage+Grotesque:opsz,wght@12..96,400..700&display=swap">
+<style>
+  :root { --cream: #fffaeb; --choco: #3e130f; --peach: #ebb38c; --sea: #1f6f8b; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+    background: var(--cream); color: var(--choco);
+    font-family: 'Bricolage Grotesque', 'Inter', sans-serif;
+  }
+  .toldo { height: 34px; background: repeating-linear-gradient(90deg, var(--peach) 0 64px, var(--cream) 64px 128px); border-bottom: 3px solid var(--choco); }
+  main { flex: 1; display: grid; place-items: center; padding: 20px 24px; text-align: center; }
+  .caja { max-width: 34rem; }
+  img { width: 72px; height: auto; }
+  h1 {
+    font-family: 'Fraunces', serif; font-weight: 800; font-variation-settings: "SOFT" 100, "WONK" 1;
+    font-size: clamp(2.4rem, 7vw, 4rem); line-height: 1.05; margin: 8px 0 10px;
+  }
+  p { font-size: 1.15rem; line-height: 1.5; margin: 0 0 24px; }
+  .boton {
+    display: inline-block; background: var(--sea); color: var(--cream); text-decoration: none;
+    font-weight: 700; font-size: clamp(1.3rem, 3.5vw, 1.7rem); padding: 20px 44px; border: 3px solid var(--choco); border-radius: 999px;
+    box-shadow: 0 6px 0 var(--choco); transition: transform .12s, box-shadow .12s;
+  }
+  .boton:hover, .boton:focus-visible { transform: translateY(3px); box-shadow: 0 3px 0 var(--choco); }
+  .boton:hover, .boton:focus-visible { background: var(--choco); }
+  .carrusel { display: block; overflow: hidden; border-top: 3px solid var(--choco); background: var(--peach); padding: 18px 0; }
+  .cinta { display: flex; gap: 18px; width: max-content; animation: pasar 60s linear infinite; }
+  .carrusel:hover .cinta { animation-play-state: paused; }
+  .cinta img { width: auto; height: clamp(130px, 22vw, 220px); aspect-ratio: 16 / 9; object-fit: cover; border: 3px solid var(--choco); border-radius: 10px; background: var(--cream); }
+  @keyframes pasar { to { transform: translateX(calc(-50% - 9px)); } }
+  @media (prefers-reduced-motion: reduce) { .cinta { animation: none; } .carrusel { overflow-x: auto; } }
+  .en { margin-top: 36px; font-size: 0.95rem; opacity: 0.8; }
+  .en a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="toldo"></div>
+<main>
+  <div class="caja">
+    <img src="/logo-yalose-simbolo.webp" alt="YaloséGames" width="107" height="160">
+    <h1>¡Nos hemos mudado!</h1>
+    <p>La web de YaloséGames y de Tourist Trap está ahora en <strong>yalosegames.com</strong>. Actualiza tus marcadores.</p>
+    <a class="boton" id="ir" href="https://yalosegames.com/">Ir a yalosegames.com</a>
+    <p class="en">We've moved! Find us at <a id="ir-en" href="https://yalosegames.com/en/">yalosegames.com</a>.</p>
+  </div>
+</main>
+<a class="carrusel" href="https://yalosegames.com/tourist-trap.html" aria-label="Ver Tourist Trap en yalosegames.com">
+  <div class="cinta">
+      <img src="https://yalosegames.com/assets/img/title-screen.jpg" alt="Pantalla de título de Tourist Trap" loading="lazy">
+      <img src="https://yalosegames.com/assets/img/chiringuito.jpg" alt="El chiringuito" loading="lazy">
+      <img src="https://yalosegames.com/assets/img/minigame-espetos.jpg" alt="Minijuego de los espetos" loading="lazy">
+      <img src="https://yalosegames.com/assets/img/sala-llena.jpg" alt="El chiringuito lleno de guiris" loading="lazy">
+      <img src="https://yalosegames.com/assets/img/service.jpg" alt="Sirviendo a los clientes" loading="lazy">
+      <img src="https://yalosegames.com/assets/img/comienza-el-dia.jpg" alt="Comienza el día" loading="lazy">
+      <img src="https://yalosegames.com/assets/img/minigame-pan.jpg" alt="Minijuego del pan" loading="lazy">
+      <img src="https://yalosegames.com/assets/img/title-screen.jpg" alt="" loading="lazy">
+      <img src="https://yalosegames.com/assets/img/chiringuito.jpg" alt="" loading="lazy">
+      <img src="https://yalosegames.com/assets/img/minigame-espetos.jpg" alt="" loading="lazy">
+      <img src="https://yalosegames.com/assets/img/sala-llena.jpg" alt="" loading="lazy">
+      <img src="https://yalosegames.com/assets/img/service.jpg" alt="" loading="lazy">
+      <img src="https://yalosegames.com/assets/img/comienza-el-dia.jpg" alt="" loading="lazy">
+      <img src="https://yalosegames.com/assets/img/minigame-pan.jpg" alt="" loading="lazy">
+  </div>
+</a>
+<script>
+  // El botón lleva a la misma página que se buscaba: /tourist-trap.html → yalosegames.com/tourist-trap.html
+  var ruta = location.pathname + location.search + location.hash;
+  if (ruta !== '/') document.getElementById('ir').href = 'https://yalosegames.com' + ruta;
+  if (ruta.indexOf('/en/') === 0) document.getElementById('ir-en').href = 'https://yalosegames.com' + ruta;
+</script>
+</body>
+</html>
